@@ -23,10 +23,10 @@ const G={
 "uv010-incerfa":({random:r,difficulty:d})=>{const t=clk(r,d);
  return T("uv010-incerfa",`Plan de vol déposé, arrivée prévue à ${hm(t)} UTC. Sans nouvelles, à quelle heure au plus tôt la phase d'incertitude (INCERFA) est-elle déclenchée ?`,t+30,`INCERFA : l'aéronef n'est pas arrivé dans les 30 min qui suivent l'heure d'arrivée prévue. ${hm(t)} + 30 min = ${hm(t+30)}.`)},
 /* ---------- 022 Instruments ---------- */
-"uv022-zp":({random:r,difficulty:d})=>{const q=1013+(r.next()<.5?-1:1)*lv(d,pk(r,[5,10]),ri(r,1,12),ri(r,1,25)),z=lv(d,ri(r,2,10)*500,ri(r,5,40)*100,ri(r,100,450)*10),zp=z+(1013-q)*28;
- return Q("uv022-zp",`Altitude ${f(z)} ft au QNH ${q} hPa. Altitude pression ? (1 hPa = 28 ft)`,zp,"ft",ab(15),`Zp = altitude + (1013 − QNH) × 28 = ${f(z)} ${q<1013?"+":"−"} ${Math.abs(1013-q)} × 28 = ${f(zp)} ft. ${q<1013?"QNH bas → Zp plus haute que l'altitude.":"QNH haut → Zp plus basse que l'altitude."}`)},
-"uv022-calage":({random:r,difficulty:d})=>{const q=1013+(r.next()<.5?-1:1)*lv(d,pk(r,[5,10]),ri(r,2,12),ri(r,1,25)),a=lv(d,ri(r,2,10)*500,ri(r,10,40)*100,ri(r,100,450)*10),z=a+(q-1013)*28;
- return Q("uv022-calage",`Altimètre resté calé sur 1013 hPa, il affiche ${f(a)} ft. Le QNH est ${q} hPa. Altitude réelle ? (1 hPa = 28 ft)`,z,"ft",ab(15),`Altitude = indication + (QNH − 1013) × 28 = ${f(a)} ${q<1013?"−":"+"} ${Math.abs(q-1013)} × 28 = ${f(z)} ft. ${q<1013?"« De haut en bas, attention en bas » : QNH plus bas que le calage → on est plus bas qu'affiché.":"QNH plus haut que le calage → on est plus haut qu'affiché."}`)},
+"uv022-zp":({random:r,difficulty:d})=>{const q=1013+(r.next()<.5?-1:1)*lv(d,pk(r,[5,10]),ri(r,1,12),ri(r,1,25)),z=lv(d,ri(r,2,10)*500,ri(r,5,40)*100,ri(r,100,450)*10),zp=z+(1013-q)*30;
+ return Q("uv022-zp",`Altitude ${f(z)} ft au QNH ${q} hPa. Altitude pression ? (1 hPa = 30 ft)`,zp,"ft",ab(15),`Zp = altitude + (1013 − QNH) × 30 = ${f(z)} ${q<1013?"+":"−"} ${Math.abs(1013-q)} × 30 = ${f(zp)} ft. ${q<1013?"QNH bas → Zp plus haute que l'altitude.":"QNH haut → Zp plus basse que l'altitude."}`)},
+"uv022-calage":({random:r,difficulty:d})=>{const q=1013+(r.next()<.5?-1:1)*lv(d,pk(r,[5,10]),ri(r,2,12),ri(r,1,25)),a=lv(d,ri(r,2,10)*500,ri(r,10,40)*100,ri(r,100,450)*10),z=a+(q-1013)*30;
+ return Q("uv022-calage",`Altimètre resté calé sur 1013 hPa, il affiche ${f(a)} ft. Le QNH est ${q} hPa. Altitude réelle ? (1 hPa = 30 ft)`,z,"ft",ab(15),`Altitude = indication + (QNH − 1013) × 30 = ${f(a)} ${q<1013?"−":"+"} ${Math.abs(q-1013)} × 30 = ${f(z)} ft. ${q<1013?"« De haut en bas, attention en bas » : QNH plus bas que le calage → on est plus bas qu'affiché.":"QNH plus haut que le calage → on est plus haut qu'affiché."}`)},
 "uv022-tas":({random:r,difficulty:d})=>{const ias=lv(d,pk(r,[80,90,100,110,120]),ri(r,16,26)*5,ri(r,70,130)),z=lv(d,pk(r,[3000,6000,9000]),ri(r,1,4)*3000,ri(r,2,10)*1000),dt=d==="hard"?pk(r,[-10,-5,0,5,10,15]):0,pz=z/6000*10,p=pz+dt/5,tas=ias*(1+p/100);
  return Q("uv022-tas",`IAS ${ias} kt à ${f(z)} ft${dt?`, ISA ${dt>0?"+":"−"} ${Math.abs(dt)} °C`:" en ISA"}. TAS ? (règle : + 10 % par 6 000 ft${dt?", ± 1 % par 5 °C":""})`,Math.round(tas),"kt",pc(.03),`Correction altitude : ${f(z)} / 6 000 × 10 % = ${f(pz)} %${dt?` ; température : ${dt>0?"+":"−"}${Math.abs(dt)/5} %`:""}. TAS ≈ ${ias} × ${f(1+p/100)} ≈ ${Math.round(tas)} kt.`)},
 "uv022-froid":({random:r,difficulty:d})=>{const h=lv(d,pk(r,[1000,2000,3000]),ri(r,2,10)*500,ri(r,10,50)*100),dt=lv(d,pk(r,[-10,-20]),ri(r,-6,-1)*5,ri(r,-25,25)||-12),c=4*dt*h/1000,hv2=h+c;
@@ -76,8 +76,8 @@ const G={
  return Q("uv050-base",`T = ${t} °C, Td = ${td} °C. Hauteur de la base des cumulus ? (400 ft par °C d'écart, en ft sol)`,h,"ft",pc(.03),`Base ≈ (T − Td) × 400 = ${sp} × 400 = ${f(h)} ft au-dessus du sol.`)},
 "uv050-iso0":({random:r,difficulty:d})=>{const e=lv(d,0,ri(r,0,10)*100,ri(r,0,150)*10),t=lv(d,ri(r,2,10)*2,ri(r,3,25),ri(r,1,30)),z=e+t/2*1000;
  return Q("uv050-iso0",`${t} °C à l'aérodrome${e?` (${f(e)} ft)`:" (niveau de la mer)"}. Altitude de l'isotherme 0 °C ? (2 °C / 1 000 ft)`,z,"ft",pc(.03),`On perd ${t} °C à raison de 2 °C par 1 000 ft : ${t} / 2 × 1 000 = ${f(t*500)} ft au-dessus du terrain${e?`, soit ${f(e)} + ${f(t*500)} = ${f(z)} ft`:""}.`)},
-"uv050-qfe":({random:r,difficulty:d})=>{const k=lv(d,ri(r,1,5)*5,ri(r,2,30),ri(r,2,60)),e=d==="hard"?ri(r,50,1700,10):k*28,q=ri(r,995,1035),qfe=q-e/28;
- return Q("uv050-qfe",`Aérodrome à ${f(e)} ft, QNH ${q} hPa. QFE ? (1 hPa = 28 ft)`,Math.round(qfe),"hPa",ab(1),`QFE = QNH − altitude / 28 = ${q} − ${f(e)} / 28 = ${q} − ${f(Math.round(e/28*10)/10)} ≈ ${Math.round(qfe)} hPa.`)},
+"uv050-qfe":({random:r,difficulty:d})=>{const k=lv(d,ri(r,1,5)*5,ri(r,2,30),ri(r,2,60)),e=d==="hard"?ri(r,50,1700,10):k*30,q=ri(r,995,1035),qfe=q-e/30;
+ return Q("uv050-qfe",`Aérodrome à ${f(e)} ft, QNH ${q} hPa. QFE ? (1 hPa = 30 ft)`,Math.round(qfe),"hPa",ab(1),`QFE = QNH − altitude / 30 = ${q} − ${f(e)} / 30 = ${q} − ${f(Math.round(e/30*10)/10)} ≈ ${Math.round(qfe)} hPa.`)},
 /* ---------- 061 Navigation ---------- */
 "uv061-rm":({random:r,difficulty:d})=>{const rv=lv(d,ri(r,1,36)*10,ri(r,1,72)*5,ri(r,1,360)),dm=lv(d,ri(r,1,5),ri(r,1,10),ri(r,1,20))*(r.next()<.5?1:-1),toM=r.next()<.5,s=v=>`${Math.abs(v)}° ${v>0?"E":"W"}`;
  return toM?Q("uv061-rm",`Route vraie ${cap(rv)}, déclinaison ${s(dm)}. Route magnétique ?`,((rv-dm)%360+360)%360||360,"°",hd(0),`Rm = Rv − Dm (Est positive, Ouest négative) : ${cap(rv)} − (${dm>0?"+":"−"}${Math.abs(dm)}) = ${cap(rv-dm)}.`)
@@ -112,8 +112,8 @@ const HELP={
 "uv010-nuit":["Début et fin de la nuit aéronautique.",["Début : coucher du soleil + 30 min.","Fin : lever du soleil − 30 min."]],
 "uv010-eta":["Heure d'arrivée estimée à partir du décollage et de l'EET.",["ETA = heure de décollage + EET.","Additionner d'abord les heures, puis les minutes, et retenir au-delà de 60."]],
 "uv010-incerfa":["Heure de déclenchement de la phase d'incertitude.",["INCERFA : pas d'arrivée dans les 30 min qui suivent l'heure prévue.","Heure = ETA + 30 min."]],
-"uv022-zp":["Altitude pression à partir de l'altitude et du QNH.",["Zp = altitude + (1013 − QNH) × 28 ft.","QNH bas → Zp plus haute ; QNH haut → Zp plus basse.","Astuce : 28 = 30 − 2 (7 × 28 = 210 − 14 = 196)."]],
-"uv022-calage":["Altitude réelle quand l'altimètre est resté calé sur 1013.",["Altitude = indication + (QNH − 1013) × 28 ft.","« De haut en bas, attention en bas » : vers une basse pression, on est plus bas qu'affiché."]],
+"uv022-zp":["Altitude pression à partir de l'altitude et du QNH.",["Zp = altitude + (1013 − QNH) × 30 ft.","QNH bas → Zp plus haute ; QNH haut → Zp plus basse.","Astuce : × 30, c'est × 3 puis × 10 (7 × 30 = 210)."]],
+"uv022-calage":["Altitude réelle quand l'altimètre est resté calé sur 1013.",["Altitude = indication + (QNH − 1013) × 30 ft.","« De haut en bas, attention en bas » : vers une basse pression, on est plus bas qu'affiché."]],
 "uv022-tas":["TAS à partir de l'IAS, règle du cours.",["+ 10 % par 6 000 ft (soit + 5 % par 3 000 ft).","± 1 % par 5 °C d'écart à l'ISA (difficile)."]],
 "uv022-froid":["Hauteur vraie corrigée de la température.",["Correction = 4 ft × écart ISA (°C) × hauteur (milliers de ft).","Air froid : on est plus bas qu'affiché ; air chaud : plus haut."]],
 "uv022-vz":["Conversion du variomètre entre m/s et ft/min.",["1 m/s ≈ 200 ft/min (196,85).","m/s → ft/min : × 200 ; ft/min → m/s : ÷ 200."]],
@@ -135,7 +135,7 @@ const HELP={
 "uv050-tz":["Température en altitude à partir de la température au sol.",["− 2 °C par 1 000 ft au-dessus du terrain."]],
 "uv050-base":["Hauteur de la base des cumulus.",["Base (ft sol) ≈ (T − Td) × 400."]],
 "uv050-iso0":["Altitude de l'isotherme 0 °C.",["Hauteur = T sol / 2 × 1 000 ft, à ajouter à l'altitude du terrain."]],
-"uv050-qfe":["QFE à partir du QNH.",["QFE = QNH − altitude du terrain / 28."]],
+"uv050-qfe":["QFE à partir du QNH.",["QFE = QNH − altitude du terrain / 30."]],
 "uv061-rm":["Passer de la route vraie à la route magnétique.",["Rm = Rv − Dm, avec Dm Est positive et Ouest négative.","Moyen mnémotechnique : « Est moins, Ouest plus » pour aller du vrai au magnétique."]],
 "uv061-cc":["Cap compas à partir du cap magnétique et de la déviation.",["Cm = Cc + d, donc Cc = Cm − d."]],
 "uv061-echelle":["Distance réelle mesurée sur une carte.",["1/500 000 : 1 cm = 5 km ; 1/250 000 : 1 cm = 2,5 km ; 1/1 000 000 : 1 cm = 10 km.","1 NM = 1,852 km."]],
